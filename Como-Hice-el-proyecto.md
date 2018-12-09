@@ -4,4 +4,6 @@ Bueno aca, tratare de explicar que hice.
  3. voy a la carpeta donde se creo el proyecto y hago un update `composer update` esto actualizara todos los archivos a la version de php que usas 
 # Comenzemos. 
 
-**Librerias** -JWT como instalar -> `https://blog.pusher.com/laravel-jwt/` leamos un poco
+**Librerias** 
+-JWT como instalar? -> `https://blog.pusher.com/laravel-jwt/` leamos un poco
+-geoip2 como instalar? -> `http://lyften.com/projects/laravel-geoip/doc/` 
