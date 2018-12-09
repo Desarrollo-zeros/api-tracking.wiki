@@ -6,5 +6,7 @@ Bueno aca, tratare de explicar que hice.
 
 **Librerias** 
 
--JWT como instalar? -> `https://blog.pusher.com/laravel-jwt/` leamos un poco
--geoip2 como instalar? -> `http://lyften.com/projects/laravel-geoip/doc/` 
+1.JWT como instalar? -> `https://blog.pusher.com/laravel-jwt/` leamos un poco
+
+2.geoip2 como instalar? -> `http://lyften.com/projects/laravel-geoip/doc/` 
+
