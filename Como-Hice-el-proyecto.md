@@ -55,17 +55,32 @@ Rest api registrar, registra el usuario
              'email' => 'required|string|email|max:255|unique:usuarios',
              'password' => 'required'
          ];
-         $usuario["iniciar"] = [
-             'username' => 'required',
-             'password' => 'required'
-        ];
-        
+ 
 - POST registrar -
-
-
+- <img> -- <img>
 
 Rest api Iniciar, este funciona para la creacion de token y validacion del sistema 
 - `http://tracking-api.cf:8000/api/users/iniciar`-
+
+        $usuario["iniciar"] = [
+             'username' => 'required',
+             'password' => 'required'
+        ];
+
+- POST Iniciar-
+- <img> -- <img>
+
+Rest api estado, esta funcion devuelve un token y datos del usuario
+- `http://tracking-api.cf:8000/api/users/estado`-
+- GET estado
+- <img> -- <img>
+
+Rest api Persona, esta funcion devuelve los datos personales de la persona
+- `http://tracking-api.cf:8000/api/users/persona`-
+- GET persona
+- <img> -- <img>
+
+
 
 
 
