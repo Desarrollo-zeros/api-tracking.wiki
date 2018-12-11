@@ -4,6 +4,13 @@ Bueno aca, tratare de explicar que hice.
  3. voy a la carpeta donde se creo el proyecto y hago un update `composer update` esto actualizara todos los archivos a la version de php que usas 
 # Comenzemos. 
 
+Como instalar?
+
+1- `git clone https://github.com/Desarrollo-zeros/api-tracking`
+2- `cd api-tracking` buscarlo en la carpeta
+3- `composer update` -> https://getcomposer.org/download/
+
+
 **Librerias** 
 
 1.JWT como instalar? -> `https://blog.pusher.com/laravel-jwt/` leamos un poco
@@ -22,9 +29,9 @@ APis
 - panel: "http://tracking-api.cf:8000/panel" no api -> -> Metodo["GET"]
 - persona: "http://tracking-api.cf:8000/api/users/persona" -> requiere token -> Metodo["GET"]
 - registrar: "http://tracking-api.cf:8000/api/users/registrar"  -> requiere token -> Metodo["POST"]
-- ubicaciones: "http://tracking-api.cf:8000/api/users/ubicaciones"  -> registro sin toekn -> -> Metodo["GET"]
-- verGps: "http://tracking-api.cf:8000/api/users/verGps"  -> requiere token -> -> Metodo["GET"]
-
+- ubicaciones: "http://tracking-api.cf:8000/api/users/ubicaciones"  -> registro sin toekn -> Metodo["GET"]
+- verGps: "http://tracking-api.cf:8000/api/users/verGps"  -> requiere token -> Metodo["GET"]
+- guardarUbicacion: "http://tracking-api.cf:8000/api/users/guardarUbicacion"  -> requiere token -> Metodo["GET"]
 
 Route api `
 
@@ -39,6 +46,7 @@ Route api `
     - Route::post('users/guardarPersona','PersonaControllers@registrar');
     - Route::post('users/actualizarPersona','PersonaControllers@actualizar');
     - Route::get('users/verGps',"UbicacionControllers@ver");
+    - Route::get('users/guardarUbicacion','UbicacionControllers@guardar');
 - });
 `
 
@@ -70,7 +78,8 @@ Rest api Iniciar, este funciona para la creacion de token y validacion del siste
 - POST Iniciar-
 - <img> -- <img>
 
-Rest api estado, esta funcion devuelve un token y datos del usuario
+Rest api estado, esta funcion devuelve un token y datos del usuario, tambien guarda la ubicacion (sea por ip, google api, html5 api)
+
 - `http://tracking-api.cf:8000/api/users/estado`-
 - GET estado
 - <img> -- <img>
@@ -81,6 +90,37 @@ Rest api Persona, esta funcion devuelve los datos personales de la persona
 - <img> -- <img>
 
 
+Rest api guardarPersona, esta funcion guarda los datos de la persona, solo se puede crear una persona por usuario, tambien 
+- `http://tracking-api.cf:8000/api/users/guardarPersona`-
+
+        $persona["registrar"] = [
+            'identificacion' => 'required|string|max:10|min:8|unique:personas',
+            'primerNombre' => 'required|string|max:255|min:3',
+            'segundoNombre' => 'string|max:255|min:3',
+            'primerApellido' => 'required|string|max:255|min:3',
+            'segundoApellido' => 'required|string|max:255|min:3',
+            'password1' => 'string',//opcional para actualizar
+            'password2' => 'string', //opcional para actualizar
+            'img' => 'string', //imagen encriptada base64 opcional
+            'userId' => 'required|unique:personas'
+        ];
+- POST guardarPersona
+- <img> -- <img>
 
 
 
+Rest api guardarPersona, esta funcion guarda los datos de la persona
+- `http://tracking-api.cf:8000/api/users/actualizarPersona`-
+
+        $persona["actualizar"] = [
+            'id' => 'required|int', //tambien se extra de token
+            'primerNombre' => 'required|string|max:255|min:3',
+            'segundoNombre' => 'string|max:255|min:3',
+            'primerApellido' => 'required|string|max:255|min:3',
+            'segundoApellido' => 'required|string|max:255|min:3',
+            'password1' => 'string',
+            'password2' => 'string',
+            'img' => 'string'
+        ];
+- POST guardarPersona
+- <img> -- <img>
