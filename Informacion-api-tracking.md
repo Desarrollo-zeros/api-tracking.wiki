@@ -151,20 +151,20 @@ Rest api guardarUbicacion, registra la ubicacion donde se encuentra el usuario p
 
 en config/auth.php, se modifica para que las autentificaciones sean realizadas a la tabla Usuarios,
 
- 'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Usuarios::class,
-        ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
-    ],
+` 'providers' => [`
+        `'users' => [`
+            `'driver' => 'eloquent',`
+            `'model' => App\Models\Usuarios::class,`
+        `],`
+    `]...`
 
 config/jwt.php
 
 JWT time to live
-`'ttl' => env('JWT_TTL', 60)` tiempo en minuto
+
+- `'ttl' => env('JWT_TTL', 60)` tiempo en minuto
+- error token 
+[
+    "status"=>"Token is Invalid"
+]
 
