@@ -151,12 +151,9 @@ Rest api guardarUbicacion, registra la ubicacion donde se encuentra el usuario p
 
 en config/auth.php, se modifica para que las autentificaciones sean realizadas a la tabla Usuarios,
 
-` 'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Usuarios::class,
-        ],
-    ]...`
+`providers => users` cambiar el campo model => 'nombre de la clase donde se encuentra el usuario' `TablaUsuario`
+
+`'model' => App\Models\Usuarios::class, // `tabla usuario``
 
 config/jwt.php
 
