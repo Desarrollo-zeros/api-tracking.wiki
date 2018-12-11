@@ -146,3 +146,25 @@ Rest api guardarUbicacion, registra la ubicacion donde se encuentra el usuario p
 - GET persona
 - <img> -- <img>
 
+
+- Como se valida si el token existe-> la forma como se validan datos son extendidas por JWT al Middleware Authenticate, por lo tanto esta valida el hash y usuario creado.
+
+en config/auth.php, se modifica para que las autentificaciones sean realizadas a la tabla Usuarios,
+
+ 'providers' => [
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Usuarios::class,
+        ],
+
+        // 'users' => [
+        //     'driver' => 'database',
+        //     'table' => 'users',
+        // ],
+    ],
+
+config/jwt.php
+
+JWT time to live
+`'ttl' => env('JWT_TTL', 60)` tiempo en minuto
+
