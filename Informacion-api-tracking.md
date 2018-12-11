@@ -124,3 +124,25 @@ Rest api guardarPersona, esta funcion guarda los datos de la persona
         ];
 - POST guardarPersona
 - <img> -- <img>
+
+Rest api verGps, esta funcion devuelve la ubicaciones del usuario, Es necesario que el usuario tenga una persona creada
+- `http://tracking-api.cf:8000/api/users/verGps`-
+- GET persona
+- <img> -- <img>
+
+
+Rest api ubicaciones, esta funcion devuelve la ubicaciones de todos los usuarios (no se requiere token (opcional)) test -> posible rol 
+
+- `http://tracking-api.cf:8000/api/users/ubicaciones`-
+- GET persona
+- <img> -- <img>
+
+Rest api guardarUbicacion, registra la ubicacion donde se encuentra el usuario puede ser 
+- [googleApi] -> env("GPS") == 1, si ocurre un fallo en google api esta usa localizacion por ip (no es exacto)
+- [HTML5 api geolocalizador] -> env("GPS") <> 1 recibe 2 get, $_GET["lat"], $_GET["lng"]
+
+ `http://tracking-api.cf:8000/api/users/guardarUbicacion`-
+
+- GET persona
+- <img> -- <img>
+
